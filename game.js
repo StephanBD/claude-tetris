@@ -227,7 +227,7 @@ function draw() {
   for (let r = 0; r < current.shape.length; r++)
     for (let c = 0; c < current.shape[r].length; c++)
       if (current.shape[r][c])
-        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, 0.2);
+        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, getActiveSkin().ghostAlpha);
 
   // pieza actual (con glifo de power-up si lleva uno)
   const glyph = current.power ? POWER_GLYPHS[current.power] : null;

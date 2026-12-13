@@ -1,8 +1,8 @@
 'use strict';
 
 // Skins visuales: cada una aporta la paleta (mismos índices que COLORS), el
-// color de la rejilla por tema, el color del glifo de power-up y la función que
-// pinta un bloque. La apariencia de la página (fondo, panel, botones) vive en
+// color de la rejilla por tema, el color del glifo de power-up, el alpha del ghost y
+// la función que pinta un bloque. La apariencia de la página (fondo, panel, botones) vive en
 // style.css bajo [data-skin="..."].
 
 // ---- Sprites ----
@@ -133,6 +133,7 @@ const SKINS = {
     colors: COLORS,
     grid: GRID_COLORS,
     glyph: '#fff',
+    ghostAlpha: 0.2,
     drawCell: drawRetroCell,
   },
   neon: {
@@ -156,6 +157,7 @@ const SKINS = {
     ],
     grid: { dark: '#15152b', light: '#2b1535' },
     glyph: '#fff',
+    ghostAlpha: 0.45,
     drawCell: drawNeonCell,
   },
   pastel: {
@@ -179,6 +181,7 @@ const SKINS = {
     ],
     grid: { dark: '#3d3850', light: '#eadff0' },
     glyph: '#4a3560',
+    ghostAlpha: 0.3,
     drawCell: drawPastelCell,
   },
   pixel: {
@@ -202,6 +205,7 @@ const SKINS = {
     ],
     grid: { dark: '#2c2c4c', light: '#c8c0a0' },
     glyph: '#fff',
+    ghostAlpha: 0.25,
     drawCell: drawPixelCell,
   },
 };
@@ -233,7 +237,25 @@ function applySkin(id) {
   redrawCanvases();
 }
 
+// Evita que una misma tecla mueva la pieza y cambie la skin. Al cerrar la lista
+// sin elegir nada no hay `change` ni blur: si se abrió con el ratón, la siguiente
+// tecla es del juego; si se llegó con Tab, el teclado es del selector.
+let skinSelectByPointer = false;
+
+function onSkinSelectKeydown(e) {
+  const canDetectOpen = CSS.supports('selector(:open)');
+  if (skinSelectByPointer && canDetectOpen && !skinSelect.matches(':open')) {
+    e.preventDefault();
+    skinSelect.blur();
+  } else {
+    e.stopPropagation();
+  }
+}
+
 function initSkin() {
   applySkin(localStorage.getItem(SKIN_STORAGE_KEY));
+  skinSelect.addEventListener('pointerdown', () => { skinSelectByPointer = true; });
+  skinSelect.addEventListener('blur', () => { skinSelectByPointer = false; });
+  skinSelect.addEventListener('keydown', onSkinSelectKeydown);
   skinSelect.addEventListener('change', () => { applySkin(skinSelect.value); skinSelect.blur(); });
 }
