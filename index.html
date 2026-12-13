@@ -82,12 +82,25 @@
           </select>
         </div>
       </aside>
+
+      <div id="start-screen" class="start-screen hidden">
+        <div id="start-records" class="records"></div>
+        <button id="play-btn" type="button">Jugar</button>
+      </div>
     </div>
 
     <div id="overlay" class="overlay hidden">
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="result" class="result hidden">
+          <p id="record-msg" class="record-msg hidden" role="status" tabindex="-1"></p>
+          <form id="record-form" class="record-form hidden">
+            <input id="record-name" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Tu nombre" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div id="result-records" class="records"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
@@ -117,6 +130,7 @@
   <script src="board.js"></script>
   <script src="pieces.js"></script>
   <script src="scoring.js"></script>
+  <script src="records.js"></script>
   <script src="powerups.js"></script>
   <script src="abilities.js"></script>
   <script src="pause.js"></script>
