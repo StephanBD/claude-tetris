@@ -7,7 +7,6 @@ const BLOCK = 30;
 
 // ---- Colores por índice de celda/pieza ----
 // 1-7: tetrominós estándar · 8: basura · 9-13: piezas no estándar · 14: comodín (tinte)
-// Paleta de la skin Retro; las demás skins definen la suya en skins.js.
 const COLORS = [
   null,
   '#4dd0e1', // 1  I - cyan
@@ -53,8 +52,6 @@ const LINE_SCORES = [0, 100, 300, 500, 800];
 
 const GRID_COLORS = { dark: '#22222e', light: '#d8d8e4' };
 const THEME_STORAGE_KEY = 'tetris-theme';
-const SKIN_STORAGE_KEY = 'tetris-skin';
-const DEFAULT_SKIN = 'retro';
 const AUDIO_STORAGE_KEY = 'tetris-muted';
 const START_LEVEL_STORAGE_KEY = 'tetris-start-level';
 const MAX_START_LEVEL = 10;    // el nivel inicial se elige en el menú de pausa (1..MAX)

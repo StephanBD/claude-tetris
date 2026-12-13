@@ -44,7 +44,6 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Pausa** y **Game Over** con opción de reinicio.
 - **Menú de pausa** con reanudar, reiniciar, lista de controles y **nivel inicial** (1–10) para la próxima partida.
 - **Pantalla de inicio y tabla de records** local (`localStorage`): top 5 con nombre, mejor combo y líneas máximas, con botón para borrarlos.
-- **Skins visuales** (Retro, Neon, Pastel y Pixel art): cambian bloques, tablero y página al instante, se combinan con el tema claro/oscuro y se recuerdan entre visitas.
 
 ---
 

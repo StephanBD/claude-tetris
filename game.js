@@ -47,7 +47,6 @@ function initTheme() {
 
 function toggleTheme() {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-  redrawCanvases();
 }
 
 function updateMuteButton() {
@@ -163,13 +162,13 @@ function updateTimerHUD() {
 
 function paintCell(context, px, py, colorIndex, size, alpha, glyph) {
   if (!colorIndex) return;
-  const skin = getActiveSkin();
   context.globalAlpha = alpha ?? 1;
-  context.save(); // lo que toque la skin no debe afectar al glifo ni al resto
-  skin.drawCell(context, px, py, skin.colors[colorIndex], size);
-  context.restore();
+  context.fillStyle = COLORS[colorIndex];
+  context.fillRect(px + 1, py + 1, size - 2, size - 2);
+  context.fillStyle = 'rgba(255,255,255,0.12)';
+  context.fillRect(px + 1, py + 1, size - 2, 4);
   if (glyph) {
-    context.fillStyle = skin.glyph;
+    context.fillStyle = '#fff';
     context.font = `${Math.floor(size * 0.6)}px system-ui, sans-serif`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
@@ -196,7 +195,7 @@ function drawPiecePreview(context, targetCanvas, shape, alpha) {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = getActiveSkin().grid[currentTheme];
+  ctx.strokeStyle = GRID_COLORS[currentTheme];
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -227,7 +226,7 @@ function draw() {
   for (let r = 0; r < current.shape.length; r++)
     for (let c = 0; c < current.shape[r].length; c++)
       if (current.shape[r][c])
-        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, getActiveSkin().ghostAlpha);
+        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, 0.2);
 
   // pieza actual (con glifo de power-up si lleva uno)
   const glyph = current.power ? POWER_GLYPHS[current.power] : null;
@@ -400,6 +399,5 @@ document.addEventListener('click', e => {
 });
 
 initTheme();
-initSkin();
 updateMuteButton();
 showStartScreen();
