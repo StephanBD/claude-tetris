@@ -262,6 +262,157 @@ kbd {
   color: var(--kbd-text);
 }
 
+/* ---- Records y pantalla de inicio ---- */
+.game-container {
+  position: relative;
+}
+
+/* Cubre solo el tablero: deja libre el panel (160px) y la separación (20px). */
+.start-screen {
+  position: absolute;
+  inset: 0 180px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+  background: var(--overlay-bg);
+  border-radius: 4px;
+}
+
+.records,
+.result {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.result {
+  width: 320px;
+}
+
+.records-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: right;
+}
+
+.records-table th {
+  padding: 4px;
+  font-size: 10px;
+  color: var(--controls-color);
+}
+
+.records-table td {
+  padding: 5px 4px;
+  border-top: 1px solid var(--board-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.records-table th:nth-child(1) { width: 20px; }
+.records-table th:nth-child(3) { width: 68px; }
+.records-table th:nth-child(4) { width: 36px; }
+.records-table th:nth-child(5) { width: 48px; }
+
+.records-table th:nth-child(2),
+.records-name {
+  text-align: left;
+}
+
+.records-name span,
+.records-name small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.records-name small {
+  font-size: 10px;
+  color: var(--controls-color);
+}
+
+.records-table .current td {
+  background: var(--energy-bg);
+  color: var(--value-color);
+  font-weight: 700;
+}
+
+.records-empty {
+  font-size: 13px;
+  color: var(--controls-color);
+}
+
+.records-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 12px;
+}
+
+.record-msg {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--value-color);
+  outline: none;
+}
+
+.record-form {
+  display: flex;
+  gap: 8px;
+}
+
+.record-form input {
+  width: 150px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  background: var(--select-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  user-select: text;
+}
+
+.record-form button,
+.records-clear {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.records-clear.armed {
+  border-color: var(--overlay-title-color);
+  color: var(--overlay-title-color);
+}
+
+#play-btn {
+  background: var(--restart-bg);
+  color: var(--restart-text);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+
+#play-btn:hover {
+  background: var(--restart-bg-hover);
+}
+
 /* ---- Overlay ---- */
 .overlay {
   position: absolute;

@@ -21,7 +21,7 @@ Then open the file or `http://localhost:8000` in a browser. To verify a change w
 
 ## Architecture
 
-Game logic is split across several classic `<script>` files, loaded **in this order** from `index.html` (order matters — later files call functions/read state defined in earlier ones, and `game.js` must load last since it calls `init()` on load):
+Game logic is split across several classic `<script>` files, loaded **in this order** from `index.html` (order matters — later files call functions/read state defined in earlier ones, and `game.js` must load last since it opens the start screen on load; `init()` only runs when the player presses Jugar, restarts or changes mode):
 
 | File | Responsibility |
 |---|---|
@@ -30,7 +30,8 @@ Game logic is split across several classic `<script>` files, loaded **in this or
 | `fx.js` | Floating combat-text and cell-flash effects drawn over the board (`spawnFloatingText`, `spawnFlash`, `updateFx`/`drawFx`). |
 | `board.js` | Pure board mechanics: `createBoard`, `collide`, `rotateCW`/`rotateCCW`, `merge`, `clearLines` (returns lines cleared, no scoring side effects), `compactColumns`, `isBoardEmpty`. |
 | `pieces.js` | 7-bag randomizer + pentomino injection, the 5-piece `queue`, and piece positioning (`randomPiece`, `createQueue`/`refillQueue`, `resetPiecePosition`, `grantSinglePiece`). |
-| `scoring.js` | Combo counter, T-spin detection (`detectTSpin`), back-to-back multiplier, perfect-clear bonus — all funneled through `registerLock(cleared, tspin)`. |
+| `scoring.js` | Combo counter, T-spin detection (`detectTSpin`), back-to-back multiplier, perfect-clear bonus — all funneled through `registerLock(cleared, tspin)`. Also tracks the game's best combo (`gameBestCombo`). |
+| `records.js` | Start screen and local records (`localStorage`, key `tetris-records`): single top 5 for all modes plus best combo and max lines. `registerGameEnd()` is called once by `endGame()`/`winGame()`; `closeRecordScreens()` runs at the top of `init()` and saves any pending record. Player names are rendered with `textContent` only. |
 | `powerups.js` | Assigns a power (`bomb`/`bolt`/`dye`/`gravity`/`freeze`) to standard pieces every `POWERUP_EVERY` lines and applies its effect on lock (`applyPower`). |
 | `abilities.js` | Energy bar, the 5-option ability menu (queue preview, piece swap, slow time, undo-last-lock via `takeSnapshot`/`undoLastLock`, extra hold), reusing `#overlay`. |
 | `modes.js` | Game-mode table (`MODES`): marathon, sprint-40, rising garbage, preset board, invisible pieces, reversed rotation — each with optional `setup()`/`onTick(dt)`/`onLock()`/`winCheck()` hooks. |
@@ -49,4 +50,6 @@ Key pieces of state and mechanics, mostly unchanged from the original design:
 
 Tunable constants live in `config.js`. If `COLS`/`ROWS`/`BLOCK` change, the `#board` canvas `width`/`height` in `index.html` must be updated to match (`COLS × BLOCK`, `ROWS × BLOCK`).
 
-Input is handled by a single `keydown` listener at the bottom of `game.js`: arrow keys to move/rotate/soft-drop, `X` to rotate, `Space` for hard drop, `C`/`Shift` for hold, `E` for the ability menu (when charged, digits `1`–`5` pick an option), `P` to pause, `M` to mute. There's no separate input module. The `<select id="mode-select">` in the side panel picks the active game mode and restarts the game on `change`.
+Until the first `init()` the start screen is open, `gameOver` is `true` and `board`/`current`/`queue` are undefined, so don't call `draw()` then.
+
+Game input is handled by a single `keydown` listener at the bottom of `game.js`, which ignores everything while the start screen is open or a text input has focus: arrow keys to move/rotate/soft-drop, `X` to rotate, `Space` for hard drop, `C`/`Shift` for hold, `E` for the ability menu (when charged, digits `1`–`5` pick an option), `P` to pause, `M` to mute. There's no separate input module. The `<select id="mode-select">` in the side panel picks the active game mode and restarts the game on `change` (on the start screen it only takes effect when the player presses Jugar).

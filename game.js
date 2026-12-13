@@ -2,7 +2,7 @@
 
 // Estado global del tablero y de la partida. Las constantes (COLS, ROWS,
 // PIECES, COLORS...) viven en config.js; el resto de módulos (board.js,
-// pieces.js, scoring.js, powerups.js, abilities.js, modes.js) leen y escriben
+// pieces.js, scoring.js, records.js, powerups.js, abilities.js, modes.js) leen y escriben
 // estas variables directamente, sin módulos ES, como scripts clásicos.
 const themeToggleBtn = document.getElementById('theme-toggle');
 const muteBtn = document.getElementById('mute-toggle');
@@ -264,11 +264,13 @@ function drawHoldPanel() {
 }
 
 function endGame() {
+  if (gameOver) return;
   gameOver = true;
   cancelAnimationFrame(animId);
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  registerGameEnd();
   sfx('gameover');
 }
 
@@ -317,6 +319,7 @@ function loop(ts) {
 }
 
 function init() {
+  closeRecordScreens(); // antes de tocar el estado: guarda la marca pendiente
   activeModeId = modeSelect ? modeSelect.value : 'marathon';
   board = createBoard();
   score = 0;
@@ -347,6 +350,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (isStartScreenOpen() || e.target instanceof HTMLInputElement) return;
   if (abilityMenuOpen) {
     if (['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)) {
       chooseAbility(e.code.slice(-1));
@@ -383,13 +387,19 @@ document.addEventListener('keydown', e => {
       openAbilityMenu();
       break;
   }
+  // El campo de nombre acaba de recibir el foco: que esta tecla no escriba en él.
+  if (gameOver) e.preventDefault();
   updateHUD();
 });
 
 restartBtn.addEventListener('click', init);
 themeToggleBtn.addEventListener('click', toggleTheme);
 muteBtn.addEventListener('click', () => { Audio_.toggleMute(); updateMuteButton(); });
-if (modeSelect) modeSelect.addEventListener('change', () => { init(); modeSelect.blur(); });
+if (modeSelect) modeSelect.addEventListener('change', () => {
+  if (isStartScreenOpen()) { playBtn.focus(); return; } // init() leerá el modo al pulsar Jugar
+  init();
+  modeSelect.blur();
+});
 
 infoToggleBtn.addEventListener('click', e => {
   e.stopPropagation();
@@ -403,4 +413,4 @@ document.addEventListener('click', e => {
 
 initTheme();
 updateMuteButton();
-init();
+showStartScreen();
