@@ -55,13 +55,3 @@ const THEME_STORAGE_KEY = 'tetris-theme';
 const AUDIO_STORAGE_KEY = 'tetris-muted';
 const START_LEVEL_STORAGE_KEY = 'tetris-start-level';
 const MAX_START_LEVEL = 10;    // el nivel inicial se elige en el menú de pausa (1..MAX)
-
-// ---- Records ----
-const RECORDS_STORAGE_KEY = 'tetris-records';
-const PLAYER_NAME_STORAGE_KEY = 'tetris-player-name';
-const RECORDS_MAX = 5;
-const RECORD_NAME_MAX = 12;         // igual que el maxlength de #record-name
-const DEFAULT_PLAYER_NAME = 'Jugador';
-const RECORD_NAME_GUARD_MS = 600;   // el campo de nombre ignora el teclado justo tras el game over
-const RECORDS_CONFIRM_DELAY_MS = 400; // un segundo clic más rápido es un doble clic, no una confirmación
-const RECORDS_CONFIRM_MS = 3000;    // margen para el segundo clic de "Borrar records"

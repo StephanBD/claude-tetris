@@ -2,14 +2,12 @@
 
 // Estado de puntuación avanzada. `resetScoring()` se llama desde init().
 let combo = -1;              // -1 = sin racha; se incrementa en cada línea limpiada
-let gameBestCombo = 0;       // mejor combo de la partida, con la misma cuenta que el HUD (x1, x2...)
 let b2bActive = false;       // true si la última limpieza "difícil" (tetris/T-spin) sigue activa
 let lastMoveWasRotation = false; // para detectar T-spin: solo cuenta si el último movimiento fue rotar
 let startLevel = 1;          // nivel inicial de la partida en curso; lo fija init()
 
 function resetScoring() {
   combo = -1;
-  gameBestCombo = 0;
   b2bActive = false;
   lastMoveWasRotation = false;
 }
@@ -70,7 +68,6 @@ function registerLock(cleared, tspin) {
 
     combo++;
     if (combo > 0) {
-      gameBestCombo = Math.max(gameBestCombo, combo);
       gained += 50 * combo * level;
       sfx('combo', combo);
       spawnFloatingText(`COMBO x${combo}`, '#7aa2f7');

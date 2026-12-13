@@ -111,5 +111,4 @@ function winGame() {
     ? `Tiempo: ${(sprintElapsed / 1000).toFixed(1)}s · Puntuación: ${score.toLocaleString()}`
     : `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
-  registerGameEnd();
 }

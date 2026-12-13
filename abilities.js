@@ -41,7 +41,7 @@ function updateEnergyHUD() {
 function takeSnapshot() {
   lastSnapshot = {
     board: board.map(row => [...row]),
-    score, lines, level, combo, gameBestCombo, b2bActive,
+    score, lines, level, combo, b2bActive,
     current: { type: current.type, shape: current.shape.map(r => [...r]), x: current.x, y: current.y, power: current.power },
   };
 }
@@ -53,7 +53,6 @@ function undoLastLock() {
   lines = lastSnapshot.lines;
   level = lastSnapshot.level;
   combo = lastSnapshot.combo;
-  gameBestCombo = lastSnapshot.gameBestCombo;
   b2bActive = lastSnapshot.b2bActive;
   current = { ...lastSnapshot.current, shape: lastSnapshot.current.shape.map(r => [...r]) };
   lastSnapshot = null;
