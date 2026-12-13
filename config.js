@@ -53,5 +53,3 @@ const LINE_SCORES = [0, 100, 300, 500, 800];
 const GRID_COLORS = { dark: '#22222e', light: '#d8d8e4' };
 const THEME_STORAGE_KEY = 'tetris-theme';
 const AUDIO_STORAGE_KEY = 'tetris-muted';
-const START_LEVEL_STORAGE_KEY = 'tetris-start-level';
-const MAX_START_LEVEL = 10;    // el nivel inicial se elige en el menú de pausa (1..MAX)
