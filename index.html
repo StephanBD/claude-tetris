@@ -21,7 +21,7 @@
             <li><kbd>Space</kbd> caída</li>
             <li><kbd>C</kbd> reservar</li>
             <li><kbd>E</kbd> habilidad</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
             <li><kbd>M</kbd> silenciar</li>
           </ul>
         </div>
@@ -92,13 +92,44 @@
           </select>
         </div>
       </aside>
+
+      <div id="start-screen" class="start-screen hidden">
+        <div id="start-records" class="records"></div>
+        <button id="play-btn" type="button">Jugar</button>
+      </div>
     </div>
 
     <div id="overlay" class="overlay hidden">
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="result" class="result hidden">
+          <p id="record-msg" class="record-msg hidden" role="status" tabindex="-1"></p>
+          <form id="record-form" class="record-form hidden">
+            <input id="record-name" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Tu nombre" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div id="result-records" class="records"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Menú de pausa">
+      <div id="pause-main" class="overlay-box">
+        <p class="pause-title">PAUSA</p>
+        <button id="pause-resume" class="pause-btn">Reanudar</button>
+        <button id="pause-restart" class="pause-btn">Reiniciar</button>
+        <button id="pause-show-controls" class="pause-btn">Ver controles</button>
+        <label class="pause-level">
+          <span class="label">NIVEL INICIAL</span>
+          <select id="start-level" aria-describedby="start-level-hint"></select>
+        </label>
+        <p id="start-level-hint" class="pause-hint">Se aplica en la próxima partida</p>
+      </div>
+      <div id="pause-controls" class="overlay-box hidden">
+        <p class="pause-title">CONTROLES</p>
+        <button id="pause-back" class="pause-btn">Volver</button>
       </div>
     </div>
   </div>
@@ -110,8 +141,10 @@
   <script src="board.js"></script>
   <script src="pieces.js"></script>
   <script src="scoring.js"></script>
+  <script src="records.js"></script>
   <script src="powerups.js"></script>
   <script src="abilities.js"></script>
+  <script src="pause.js"></script>
   <script src="modes.js"></script>
   <script src="game.js"></script>
 </body>
