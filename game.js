@@ -47,6 +47,7 @@ function initTheme() {
 
 function toggleTheme() {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  redrawCanvases();
 }
 
 function updateMuteButton() {
@@ -162,13 +163,13 @@ function updateTimerHUD() {
 
 function paintCell(context, px, py, colorIndex, size, alpha, glyph) {
   if (!colorIndex) return;
+  const skin = getActiveSkin();
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = COLORS[colorIndex];
-  context.fillRect(px + 1, py + 1, size - 2, size - 2);
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(px + 1, py + 1, size - 2, 4);
+  context.save(); // lo que toque la skin no debe afectar al glifo ni al resto
+  skin.drawCell(context, px, py, skin.colors[colorIndex], size);
+  context.restore();
   if (glyph) {
-    context.fillStyle = '#fff';
+    context.fillStyle = skin.glyph;
     context.font = `${Math.floor(size * 0.6)}px system-ui, sans-serif`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
@@ -195,7 +196,7 @@ function drawPiecePreview(context, targetCanvas, shape, alpha) {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = GRID_COLORS[currentTheme];
+  ctx.strokeStyle = getActiveSkin().grid[currentTheme];
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -402,5 +403,6 @@ document.addEventListener('click', e => {
 });
 
 initTheme();
+initSkin();
 updateMuteButton();
 init();
