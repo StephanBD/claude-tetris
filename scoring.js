@@ -5,12 +5,17 @@ let combo = -1;              // -1 = sin racha; se incrementa en cada línea lim
 let gameBestCombo = 0;       // mejor combo de la partida, con la misma cuenta que el HUD (x1, x2...)
 let b2bActive = false;       // true si la última limpieza "difícil" (tetris/T-spin) sigue activa
 let lastMoveWasRotation = false; // para detectar T-spin: solo cuenta si el último movimiento fue rotar
+let startLevel = 1;          // nivel inicial de la partida en curso; lo fija init()
 
 function resetScoring() {
   combo = -1;
   gameBestCombo = 0;
   b2bActive = false;
   lastMoveWasRotation = false;
+}
+
+function dropIntervalForLevel(lvl) {
+  return Math.max(100, 1000 - (lvl - 1) * 90);
 }
 
 function isCellBlocked(r, c) {
@@ -72,8 +77,8 @@ function registerLock(cleared, tspin) {
     }
 
     lines += cleared;
-    level = Math.floor(lines / 10) + 1;
-    dropInterval = Math.max(100, 1000 - (level - 1) * 90);
+    level = startLevel + Math.floor(lines / 10);
+    dropInterval = dropIntervalForLevel(level);
 
     if (cleared === 4) grantSinglePiece();
   } else {

@@ -274,20 +274,6 @@ function endGame() {
   sfx('gameover');
 }
 
-function togglePause() {
-  if (gameOver || abilityMenuOpen) return;
-  paused = !paused;
-  if (!paused) {
-    lastTime = performance.now();
-    loop(lastTime);
-  } else {
-    cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
-  }
-}
-
 function loop(ts) {
   const dt = ts - lastTime;
   lastTime = ts;
@@ -324,10 +310,10 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
-  paused = false;
+  startLevel = readStartLevel();
+  level = startLevel;
   gameOver = false;
-  dropInterval = 1000;
+  dropInterval = dropIntervalForLevel(level);
   dropAccum = 0;
   lastTime = performance.now();
   hold = null;
@@ -345,6 +331,7 @@ function init() {
   updateTimerHUD();
   drawHoldPanel();
   overlay.classList.add('hidden');
+  closePauseMenu();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
@@ -357,9 +344,9 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
-  if (e.code === 'KeyP') { togglePause(); return; }
   if (e.code === 'KeyM') { Audio_.toggleMute(); updateMuteButton(); return; }
-  if (paused || gameOver) return;
+  if (handlePauseKey(e)) return;
+  if (gameOver || isStaleRepeat(e)) return;
   switch (e.code) {
     case 'ArrowLeft':
       if (!collide(current.shape, current.x - 1, current.y)) { current.x--; lastMoveWasRotation = false; sfx('move'); }
